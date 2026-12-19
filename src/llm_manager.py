@@ -17,7 +17,8 @@ def chat_with_model(url, api_key, model, messages):
         data = {
           "model": model,
           "messages": messages,
-          "chat_template_kwargs": {"enable_thinking": False}
+          "chat_template_kwargs": {"reasoning_effort": "low"}
+          # Note this instruction is specific to Qwen4 models, and may not work with other providers or architectures. 
         }
         response = requests.post(url + "chat/completions", headers=headers, json=data)
         response.raise_for_status()
